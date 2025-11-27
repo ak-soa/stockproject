@@ -1,0 +1,29 @@
+<!-- ベーステンプレートを適用する -->
+{% extends 'base.html' %}
+<!-- ヘッダー情報のページタイトルを設定する -->
+{% block title %}News{% endblock %}
+    {% block contents %}
+    <div style="text-align: center;">
+        <p style="font-size: 35px;" class="moved-down">{{ stock_name }}のニュース</p>
+    </div>
+    <div class="iframe-crop-news">
+        <iframe src="https://kabutan.jp/stock/news?code={{ stock_code }}"class="iframe-news" frameborder="0" style="overflow: hidden;" scrolling="no"></iframe>
+    </div>
+
+    <style>
+        .iframe-crop-news {
+        width: 650px;
+        height: 550px;
+        overflow: hidden;
+        position: relative;
+        }
+        .iframe-news {
+            position: absolute;
+            left: -10px;
+            top: -350px;
+            width: 650px;
+            height: 950px;
+            border: 0;
+        }
+    </style>
+    {% endblock %}

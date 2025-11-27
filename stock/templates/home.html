@@ -1,0 +1,156 @@
+<!-- ベーステンプレートを適用する -->
+{% extends 'base.html' %}
+<!-- ヘッダー情報のページタイトルを設定する -->
+{% block title %}News{% endblock %}
+
+    {% block contents %}
+    <div style="text-align: center;">
+        <p style="font-size: 35px;" class="moved-down">株価を表示・検索・登録できるサイトです</p>
+        <div class="search-wrapper moved-down">
+            {% include "search_bar_home.html" %}
+        </div>
+    </div>
+
+    <div>
+        <div style="display: inline-block; width: 68%;">
+            {% if stock_code %}
+            <div class="iframe-crop-lending">
+                <iframe src="https://kabutan.jp/stock/news?code={{ stock_code }}" class="iframe-lending" frameborder="0" style="overflow: hidden;" scrolling="no"></iframe>
+            </div>
+            {% else %}
+            <div class="iframe-crop-lending">
+                <iframe src="https://kabutan.jp/stock/news?code=0000" class="iframe-lending" frameborder="0" style="overflow: hidden;" scrolling="no"></iframe>
+            </div>
+            {% endif %}
+
+            {% if stock_code %}
+            <div class="iframe-crop-chart">
+                <iframe src="https://kabutan.jp/stock/chart?code={{ stock_code }}" class="iframe-chart" frameborder="0" style="overflow: hidden;" scrolling="no"></iframe>
+            </div>
+            {% else %}
+            <div class="iframe-crop-chart">
+                <iframe src="https://kabutan.jp/stock/chart?code=0000" class="iframe-chart" frameborder="0" style="overflow: hidden;" scrolling="no"></iframe>
+            </div>
+            {% endif %}
+
+
+            {% if stock_code %}
+            <div class="iframe-crop-news">
+                <iframe src="https://kabutan.jp/stock/news?code={{ stock_code }}"class="iframe-news" frameborder="0" style="overflow: hidden;" scrolling="no"></iframe>
+            </div>
+            {% else %}
+            {% endif %}
+        </div>
+
+        <div style="display: inline-block; width: 32%; float: right; ">
+            <div class="blank-area">
+                <iframe src="https://kabutan.jp/stock/news?code={{ stock_code }}"class="iframe-blank" frameborder="0" style="overflow: hidden;" scrolling="no"></iframe>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    
+    <style>
+        .moved-down {
+            margin-top: 50px;
+        }
+        .search-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        .main {
+            display: flex;
+            width: 100%;
+        }
+        .left-content {
+            width: 50%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .right-content {
+            width: 50%;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .iframe-crop {
+            width: 550px;
+            height: 150px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .iframe-crop-lending {
+            width: 650px;
+            height: 140px;
+            overflow: hidden;
+            position: relative;
+        }
+        .iframe-lending {
+            position: absolute;
+            left: -10px;
+            top: -190px;
+            width: 650px;
+            height: 322px;
+            border: 0;
+        }
+
+        .iframe-crop-chart {
+            width: 650px;
+            height: 630px;
+            overflow: hidden;
+            position: relative;
+        }
+        .iframe-chart {
+            position: absolute;
+            left: -10px;
+            top: -360px;
+            width: 650px;
+            height: 960px;
+            border: 0;
+        }
+
+        .iframe-crop-news {
+            width: 650px;
+            height: 550px;
+            overflow: hidden;
+            position: relative;
+        }
+        .iframe-news {
+            position: absolute;
+            left: -10px;
+            top: -410px;
+            width: 650px;
+            height: 950px;
+            border: 0;
+        }
+
+        .blank-area {
+            width: 315px;            /* 赤枠の幅に合わせる */
+            height: 1500px;           /* 赤枠の高さに合わせる */
+            overflow: hidden;
+            position: relative;
+        }
+        .iframe-blank {
+            position: absolute;
+            left: -700px;
+            top: -448px;
+            width: 1050px;
+            height: 1310px;
+            border: 0;
+        }
+    </style>
+    {% endblock %}
+
+
+
+
+<div style="width:400px;height:300px;overflow:hidden;position:relative;">
+  <iframe src="https://example.com" style="position:absolute;left:-200px;top:-100px;width:1200px;height:900px;border:0;"></iframe>
+</div>

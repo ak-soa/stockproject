@@ -1,0 +1,250 @@
+{% load static %}
+
+<!-- templates/sidebar_nav.html -->
+{% if mode == 'chart' %}
+  {% if stock_name %}
+  <h5 class="sidebar-title fs-6 px-1">{{ stock_name }}のチャート</h5>
+  {% endif %}
+{% elif mode == 'search' %}
+  <h5 class="sidebar-title fs-6 px-1">{{ stock_name }}<br>のニュース</h5>
+{% endif %}
+
+<ul class="nav flex-column">
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2"  href="{% url 'stock:home_sub' %}{% if stock_code %}?stock_code={{ stock_code }}{% if stock_name %}&stock_name={{ stock_name }}{% endif %}{% endif %}">
+      <svg class="bi"><use xlink:href="#house-fill"/></svg> ホーム
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2 {% if mode == 'chart' %}active{% endif %}" href="{% url 'stock:base' %}{% if stock_code %}?stock_code={{ stock_code }}{% if stock_name %}&stock_name={{ stock_name }}{% endif %}{% endif %}">
+      <svg class="bi"><use xlink:href="#graph-up"/></svg> チャート
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2 {% if mode == 'news' %}active{% endif %}" href="{% url 'stock:news' %}{% if stock_code %}?stock_code={{ stock_code }}{% if stock_name %}&stock_name={{ stock_name }}{% endif %}{% endif %}">
+      <svg class="bi"><use xlink:href="#file-earmark"/></svg> ニュース
+    </a>
+  </li>
+</ul>
+
+
+
+<hr class="my-3">
+
+<ul class="nav flex-column mb-auto px-1">
+
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="{% url 'stock:contact' %}">
+      <svg class="bi"><use xlink:href="#Envelope"/></svg> お問い合わせ
+    </a>
+  </li>
+
+
+  <li class="nav-item"><a class="nav-link" href="#"><svg class="bi"><use xlink:href="#door-closed"/></svg> Sign out</a></li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="#">
+      <svg class="bi"></svg>
+    </a>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link d-flex align-items-center gap-2" href="{% static 'mov/sm43965305.mp4' %}">
+      <svg class="bi"><use xlink:href="#Door open"/></svg>神を呼ぶ
+    </a>
+  </li>
+
+</ul>

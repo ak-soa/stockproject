@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Chart{% endblock %}
+
+{% block contents %}
+
+    <div style="text-align: center;">
+        <p style="font-size: 35px;" class="moved-down">{{ stock_name }}のチャート</p>
+    </div>
+  {% if stock_code %}
+    <div class="iframe-crop-chart">
+        <iframe src="https://kabutan.jp/stock/chart?code={{ stock_code }}" class="iframe-chart" frameborder="0" style="overflow: hidden;" scrolling="no"></iframe>
+    </div>
+  {% else %}
+    <p class="text-center my-3">銘柄が選択されていません。検索バーで銘柄を選んでください。</p>
+  {% endif %}
+    <style>
+        .iframe-crop-chart {
+            width: 650px;
+            height: 630px;
+            overflow: hidden;
+            position: relative;
+        }
+        .iframe-chart {
+            position: absolute;
+            left: -10px;
+            top: -360px;
+            width: 650px;
+            height: 960px;
+            border: 0;
+        }
+    </style>
+{% endblock %}
+
+
